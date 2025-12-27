@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .checkout-container { display: flex; gap: 40px; max-width: 1000px; margin: 0 auto; align-items: flex-start; }
+
+/* Sidebar & Summary Card */
+.order-sidebar { flex: 1; }
+.summary-card { background-color: #e4602a; color: white; border-radius: 15px; padding: 20px; }
+.product-header { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; }
+.product-img { background: white; width: 60px; height: 60px; border-radius: 8px; display: flex; justify-content: center; align-items: center; }
+.product-img img { width: 40px; }
+.product-title h4 { margin: 0; font-size: 14px; }
+.product-title p { margin: 2px 0; font-size: 12px; opacity: 0.9; }
+
+.payment-summary h5 { margin: 20px 0 10px 0; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+.summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.summary-line.total { font-weight: bold; margin-top: 5px; }
+.card-actions { display: flex; justify-content: space-between; margin-top: 40px; }
+.text-btn { background: none; border: none; color: white; cursor: pointer; font-size: 16px; font-weight: 500; }
+
+.date-selector { margin-top: 30px; }
+.date-input { border: 1px solid #333; padding: 10px; display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; }
+.date-input input { border: none; outline: none; }
+
+/* Main Checkout Form */
+.checkout-main { flex: 2; }
+.checkout-box { border: 1px solid #333; border-radius: 12px; padding: 30px; }
+.form-section { margin-bottom: 25px; }
+.form-section h4 { margin-bottom: 15px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { margin-bottom: 15px; }
+.field.full { width: 100%; }
+.field label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 5px; }
+.field input { width: 100%; padding: 12px; border: 1px solid #333; border-radius: 8px; box-sizing: border-box; }
+
+/* Payment Methods */
+.payment-options { display: flex; flex-direction: column; gap: 10px; }
+.pay-method { background: white; border: 1px solid var(--text-main); padding: 10px; border-radius: 20px; cursor: pointer; font-weight: 500; }
+
+.pay-now-btn { background-color: #e4602a; color: white; border: none; padding: 15px 60px; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; display: block; margin: 30px auto 0; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-container { flex-direction: column; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+    </style>
+</head>
+<body>
+    
+
+    <div class="checkout-container">
+    <div class="order-sidebar">
+        <div class="summary-card">
+            <div class="product-header">
+                <div class="product-img">
+                    <img src="bulb-icon.png" alt="Bulb installation">
+                </div>
+                <div class="product-title">
+                    <h4>Bulb/tubelight holder installation</h4>
+                    <p>Light quantity : 1</p>
+                    <p>Amount ₹109</p>
+                </div>
+            </div>
+
+            <div class="payment-summary">
+                <h5>Payment summary</h5>
+                <div class="summary-line"><span>Item total</span> <span>₹109</span></div>
+                <div class="summary-line"><span>Visitation fees</span> <span>₹60</span></div>
+                <div class="summary-line"><span>Taxes and fees</span> <span>₹19</span></div>
+                <hr>
+                <div class="summary-line total"><span>Total Amount</span> <span>₹188</span></div>
+                <div class="summary-line total"><span>Amount to pay</span> <span>₹188</span></div>
+            </div>
+
+            <div class="card-actions">
+                <button class="text-btn">Delete</button>
+                <button class="text-btn">Proceed</button>
+            </div>
+        </div>
+
+        <div class="date-selector">
+            <label>Select Services date</label>
+            <div class="date-input">
+                <span class="calendar-icon">📅</span>
+                <input type="text" placeholder="DD/MM/YY">
+            </div>
+        </div>
+    </div>
+
+    <main class="checkout-main">
+        <h2>Checkout</h2>
+        <div class="checkout-box">
+            <form>
+                <section class="form-section">
+                    <h4>Customer details</h4>
+                    <div class="form-grid">
+                        <div class="field"><label>First Name</label><input type="text" placeholder="First Name"></div>
+                        <div class="field"><label>Last name</label><input type="text" placeholder="Last Name"></div>
+                        <div class="field"><label>Email address</label><input type="email" placeholder="Email id"></div>
+                        <div class="field"><label>Phone Number</label><input type="text" placeholder="Phone number"></div>
+                    </div>
+                    <div class="field full"><label>Address</label><input type="text" placeholder="Address"></div>
+                </section>
+
+                <section class="form-section">
+                    <h4>Payment Details</h4>
+                    <div class="payment-options">
+                        <button type="button" class="pay-method">Pay with <span>UPI</span></button>
+                        <button type="button" class="pay-method">Pay with <span>NET BANKING</span></button>
+                        <button type="button" class="pay-method">Pay with <span>Card VISA</span></button>
+                    </div>
+                </section>
+
+                <button type="submit" class="pay-now-btn">Pay Now</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

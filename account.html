@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Dark background overlay */
+.otp-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.otp-modal {
+    background: white;
+    width: 380px;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.otp-modal h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Code input styling */
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.otp-inputs input {
+    width: 45px;
+    font-size: 24px;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #333;
+    outline: none;
+    padding-bottom: 5px;
+}
+
+/* Links and Timer */
+.resend-link { color: #e65100; text-decoration: none; font-weight: bold; }
+.timer { color: #ff7043; font-size: 12px; margin-top: 5px; }
+
+/* Buttons */
+.modal-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.btn-back, .btn-submit {
+    width: 45%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-back { background: #e65100; }
+.btn-submit { background: #ed6c02; }
+    </style>
+    <style>
+        .account-container { max-width: 900px; margin: 40px auto; padding: 0 20px; text-align: center; }
+.form-card { border: 1px solid #ccc;; border-radius: 25px; padding: 30px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: left; }
+.card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.user-icon { font-size: 40px; }
+
+input { width: 100%; padding: 12px; border: 1px solid #ccc;; border-radius: 10px; margin-top: 10px; box-sizing: border-box; }
+.btn-orange { background: #e65100; color: white; border: none; padding: 12px 35px; border-radius: 20px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+
+.sign-in-grid { display: grid; grid-template-columns: 1fr 40px 1.2fr; margin-top: 30px; }
+.divider { border-left: 1px solid #ddd; height: 100%; margin: 0 auto; }
+.helper-text { color: #e65100; font-size: 11px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+        <main class="account-container">
+        <h1>Account Log in or Sign in</h1>
+        
+        <div class="form-card">
+            <div class="card-header">
+                <div class="user-icon">👤</div>
+                <h3>Log in to book your services</h3>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Enter Phone Number</label>
+                    <input type="text" placeholder="Phone number">
+                    <p class="helper-text">Enter mobile number, we will send a verification code</p>
+                </div>
+                <button class="btn-orange">Log in</button>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Sign In with email or mobile number</h3>
+            <div class="sign-in-grid">
+                <div class="grid-col">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="Phone number">
+                    <button class="btn-orange">Verify</button>
+                </div>
+                <div class="divider"></div>
+                <div class="grid-col">
+                    <label>Email address</label>
+                    <input type="text" placeholder="Email id">
+                    <label>Password</label>
+                    <input type="password" placeholder="10 digit">
+                    <button class="btn-orange">Sign in</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+     <div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+    <div id="otpOverlay" class="otp-overlay">
+    <div class="otp-modal">
+        <h3>Enter verification code that send to your mobile number</h3>
+        
+        <div class="otp-inputs">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 'otp2')" id="otp1" placeholder="0">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 'otp3')" id="otp2" placeholder="1">
+            <input type="text" maxlength="1" oninput="moveToNext(this, 'otp4')" id="otp3" placeholder="3">
+            <input type="text" maxlength="1" id="otp4" placeholder="4">
+        </div>
+
+        <div class="resend-section">
+            <p>Not received? <a href="#" class="resend-link">Resend</a></p>
+            <p class="timer">Try in 60 sec</p>
+        </div>
+
+        <div class="modal-btns">
+            <button class="btn-back" onclick="closePopup()">Back</button>
+            <button class="btn-submit">Submit</button>
+        </div>
+    </div>
+</div>
+<script>
+    // Function to show the popup
+// Use this in your login button: <button onclick="showPopup()">Log in</button>
+function openOTP() {
+    const phone = document.getElementById('phoneInput').value;
+    if(phone === "") {
+        alert("Please enter a phone number first");
+        return;
+    }
+    document.getElementById('otpModal').style.display = 'flex';
+}
+
+// Function to close verification popup
+function closeOTP() {
+    document.getElementById('otpModal').style.display = 'none';
+}
+
+// Auto-focus logic for OTP inputs
+const inputs = document.querySelectorAll('.otp-inputs input');
+inputs.forEach((input, index) => {
+    input.addEventListener('keyup', (e) => {
+        if (e.target.value.length >= 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+    });
+});
+</script>
+</body>
+</html>

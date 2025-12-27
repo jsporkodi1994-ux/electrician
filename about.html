@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .about-container { font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; color: #333; }
+.about-header { padding: 40px 10%; }
+.about-header h1 { color: #d35400; font-size: 2.5rem; margin-bottom: 10px; }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 0 10%;
+    align-items: center;
+}
+
+.grid-image img { width: 100%; border-radius: 4px; }
+.license-list { list-style: none; padding: 0; font-weight: bold; font-size: 0.9rem; }
+
+.cta-banner {
+    background-color: #e67e22;
+    color: white;
+    margin-top: 50px;
+    padding: 30px 10%;
+    border-radius: 15px 15px 0 0;
+}
+
+.cta-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-button {
+    background: white;
+    color: black;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+   <div class="about-container">
+    <header class="about-header">
+        <h1>About Electric Dreams</h1>
+        <p>We are here to provide tailored solutions that meet your unique electrical needs.</p>
+    </header>
+
+    <section class="about-grid">
+        <div class="grid-image">
+            <img src="about1.jpg" alt="Our Team">
+        </div>
+        <div class="grid-text">
+            <h2>Who we are ?</h2>
+            <p>Electric dreams Group was founded with a passion for powering the community responsibly. We are a team of licensed Master Electricians and certified
+specialists in solar, air conditioning, and thermal imaging, dedicated to delivering the highest standard of service.</p>
+            <ul class="license-list">
+                <li>Electrical Contractors License: 123456</li>
+                <li>Solar Accreditation Australia: Sg7638297</li>
+                <li>Refrigeration License: L109876</li>
+                <li>Communication License: T37634 </li>
+                <li>Cat1 Vibration Analysis</li>
+                <li> Cat 1 Infrared Thermal Imaging </li>
+                <li>Member of Master Electricians</li>
+            </ul>
+        </div>
+
+        <div class="grid-text">
+            <h2>Our Services</h2>
+            <p>Our comprehensive range of services is designed to address a wide variety of energy needs across residential, commercial, and industrial sectors. From electrical installations and solar systems to EV charging stations, thermal imaging, and industrial lighting, our goal is to offer solutions that not only meet immediate requirements but also support long-term sustainability.
+We work with leading brands like Clipsal, Tesla, and Solar Edge to ensure our clients receive the best products on the market. Whether you're looking to save on energy costs, reduce environmental impact, or enhance your property's value, we have the expertise and tools to make it happen.</p>
+        </div>
+        <div class="grid-image">
+            <img src="about2.jpg" alt="Customer Service">
+        </div>
+
+
+         <div class="grid-image">
+            <img src="about3.jpg" alt="Our Team">
+        </div>
+        <div class="grid-text">
+            <h2>Our Commitment to you</h2>
+            <p>At electric dreams Solutions Group, client satisfaction isn't just a goal; it's the foundation of our business. We're committed to transparent communication, exceptional customer service, and craftsmanship that lasts. From the initial consultation to project completion, we keep our clients informed every step of the way, ensuring their questions are answered, timelines are clear, and
+expectations are met.
+Our reputation is built on trust and quality, and we take pride in every project we undertake. We're here to make your transition to efficient, sustainable energy as smooth and rewarding as possible.</p>
+        </div>
+    </section>
+
+    <div class="cta-banner">
+        <div class="cta-content">
+            <h3>Get in Touch with Electric Dreams Electrical Today</h3>
+            <a href="tel:+911234567890" class="cta-button">Call(+91)1234567890</a>
+        </div>
+    </div>
+</div>
+      <div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

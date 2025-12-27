@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Container styling */
+.service-area-container {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.service-area-container h2 {
+    color: #e65100; /* Dark orange color */
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.service-area-container p {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    gap: 15px; /* Space between items */
+}
+
+/* Individual Area Box */
+.area-item {
+    background-color: #eeeeee; /* Light grey background */
+    padding: 12px;
+    border-radius: 4px;
+    color: #333;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.area-item:hover {
+    background-color: #e0e0e0;
+}
+
+/* Responsive adjustments for Mobile */
+@media (max-width: 768px) {
+    .areas-grid {
+        grid-template-columns: repeat(1, 1fr); /* 1 column on small screens */
+    }
+}
+    </style>
+</head>
+<body>
+    
+ <div id="header-placeholder"></div>
+
+   <div class="service-area-container">
+    <h2>Areas we services</h2>
+    <p>Below are some areas we provide electrical services to. But, don't worry if your area is not listed, we likely service your area too!</p>
+
+    <div class="areas-grid">
+        <div class="area-item">Ariyalur</div>
+        <div class="area-item">Chengalpattu</div>
+        <div class="area-item">Chennai</div>
+        <div class="area-item">Coimbatore</div>
+        <div class="area-item">Cuddalore</div>
+        <div class="area-item">Dharmapuri</div>
+       
+         <div class="area-item">Dindigul</div>
+        <div class="area-item">Erode</div>
+        <div class="area-item">Kallakurichi</div>
+         <div class="area-item">Kanchipuram</div>
+        <div class="area-item">Kanyakumari</div>
+        <div class="area-item">Karur</div>
+         <div class="area-item">Krishnagiri</div>
+        <div class="area-item">Madurai</div>
+        <div class="area-item">Mayialdurai</div>
+         <div class="area-item">Nagapatnam</div>
+        <div class="area-item">Namakkal</div>
+        <div class="area-item">Nilgiris</div>
+         <div class="area-item">Perambalur</div>
+        <div class="area-item">Pudukottai</div>
+        <div class="area-item">Ramanathapuram</div>
+         <div class="area-item">Ranipet</div>
+        <div class="area-item">salem</div>
+        <div class="area-item">Sivagangai</div>
+         <div class="area-item">Tenkasi</div>
+        <div class="area-item">Tanjavur</div>
+        <div class="area-item">Theni</div>
+         <div class="area-item">Thoothukudi</div>
+        <div class="area-item">trichy</div>
+        <div class="area-item">Tirunelveli</div>
+         <div class="area-item">Tirupathur</div>
+        <div class="area-item">Tiruppur</div>
+        <div class="area-item">Tiruvallur</div>
+         <div class="area-item">Tiruvannamalai</div>
+        <div class="area-item">Tiruvarur</div>
+        <div class="area-item">Vellore</div>
+        <div class="area-item">Viluppuram</div>
+        <div class="area-item">Virudhunagar</div>
+    </div>
+</div>
+
+    <div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

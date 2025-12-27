@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.comm-header { background-color: #3d7cc0; color: white; padding: 40px 0; }
+.header-content { display: flex; align-items: center; justify-content: space-between; }
+.header-text { flex: 2; }
+.header-image img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; }
+
+/* Service Cards Grid */
+.services-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; 
+    padding: 50px 20px; 
+}
+.service-card { 
+    position: relative; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+.service-card img { width: 100%; height: 250px; object-fit: cover; }
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #3d7cc0;
+    color: white;
+    padding: 15px;
+    height: 90px;
+    transition: height 0.3s ease;
+}
+.card-overlay h3 { font-size: 16px; margin: 0 0 5px 0; }
+.card-overlay p { font-size: 12px; opacity: 0.9; margin: 0; }
+.arrow { 
+    position: absolute; 
+    right: 15px; 
+    bottom: 15px; 
+    background: white; 
+    color: #3d7cc0; 
+    width: 25px; 
+    height: 25px; 
+    border-radius: 50%; 
+    text-align: center; 
+    line-height: 25px; 
+}
+
+/* Footer Form */
+.footer-form { background-color: #e4602a; color: white; padding: 50px 0; }
+.footer-flex { display: flex; gap: 50px; }
+.footer-info { flex: 1; }
+.info-pill { 
+    background: white; 
+    color: #333; 
+    padding: 15px; 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+.footer-inputs { flex: 1.5; background: white; padding: 25px; border-radius: 15px; color: #333; }
+.input-row { display: flex; gap: 15px; margin-bottom: 10px; }
+.field { flex: 1; margin-bottom: 10px; }
+.field.full { width: 100%; }
+.field label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+.field input, .field textarea { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    box-sizing: border-box; 
+}
+.send-btn { 
+    background:#e4602a; 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 25px; 
+    font-size: 16px; 
+    cursor: pointer; 
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .header-content, .footer-flex { flex-direction: column; text-align: center; }
+}
+    </style>
+</head>
+<body>
+    
+<div id="header-placeholder"></div>
+
+    <header class="comm-header">
+    <div class="header-content container">
+        <div class="header-text">
+            <h1>Commercial Services</h1>
+            <p>Our licensed electricians are experienced in handling the unique electrical demands of commercial properties, from offices and retail spaces to restaurants and warehouses.</p>
+        </div>
+        <div class="header-image">
+            <img src="c1.jpg" alt="Electrician at work">
+        </div>
+    </div>
+</header>
+
+<section class="services-grid container">
+    <div class="service-card">
+        <img src="c2.jpg" alt="Lighting">
+        <div class="card-overlay">
+            <h3>Lighting Installation</h3>
+            <p>Energy-efficient lighting solutions for your home or business.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+    <div class="service-card">
+        <img src="c3.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Commercial Electrician</h3>
+            <p>Specializes in installing , maintaining and repairing.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+
+     <div class="service-card">
+        <img src="c4.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Commercial Lighting</h3>
+            <p>Encompasses carious illumination systems designed for functionality.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+
+     <div class="service-card">
+        <img src="c5.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Switch board</h3>
+            <p>Trouble shooting electrical faults, replacing damaged components.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+     <div class="service-card">
+        <img src="c6.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Electrical Testing  & tagging</h3>
+            <p>Safe for use b  inspecting , testing and labeling it with the results.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+     <div class="service-card">
+        <img src="c7.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Electrical Maintenance</h3>
+            <p>Inspecting, testing, and repairing electrical systems and equipment.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+     <div class="service-card">
+        <img src="c8.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Electrical Safety inspection</h3>
+            <p>Assesses a property's electrical system to ensure it meets safety standards.</p>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+     <div class="service-card">
+        <img src="c9.jpg" alt="Maintenance">
+        <div class="card-overlay">
+            <h3>Emergency & outdoor security</h3>
+            
+            <span class="arrow">→</span>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-form">
+    <div class="container footer-flex">
+        <div class="footer-info">
+            <h4>Get in Touch</h4>
+            <h2>Contact Electric Dreams</h2>
+            <div class="info-pill">
+                <span class="icon">📞</span>
+                <div>
+                    <strong>Call us 24/7</strong><br>
+                    (+91)1234567890
+                </div>
+            </div>
+            <div class="info-pill">
+                <span class="icon">📍</span>
+                <div>
+                    <strong>$ Callout free</strong><br>
+                    During business hours (7:00 AM - 5:00 PM)
+                </div>
+            </div>
+        </div>
+
+        <form class="footer-inputs">
+            <div class="input-row">
+                <div class="field"><label>First Name</label><input type="text" placeholder="First Name"></div>
+                <div class="field"><label>Last name</label><input type="text" placeholder="Last Name"></div>
+            </div>
+            <div class="input-row">
+                <div class="field"><label>Phone Number</label><input type="text" placeholder="Phone number"></div>
+                <div class="field"><label>Email address</label><input type="email" placeholder="Email id"></div>
+            </div>
+            <div class="field full"><label>Address (Optional)</label><input type="text" placeholder="Address"></div>
+            <div class="field full"><label>How can we help?</label><textarea placeholder="Type your message..."></textarea></div>
+            <button type="submit" class="send-btn">Send Message</button>
+        </form>
+    </div>
+</footer>
+
+
+
+ <div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>
